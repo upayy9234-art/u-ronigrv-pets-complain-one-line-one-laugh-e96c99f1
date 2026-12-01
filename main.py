@@ -27,8 +27,10 @@ def validate_entry(text: str) -> str:
         )
 
     # The line is deliberately plain ASCII so its byte and character counts
-    # stay identical in every UTF-8 reader.
-    cleaned.encode("utf-8")
+    # stay identical in every UTF-8 reader; enforce that instead of
+    # assuming it, since encoding a str to UTF-8 never fails on its own.
+    if not cleaned.isascii():
+        raise ValueError("entry must be plain ASCII")
     return cleaned
 
 
